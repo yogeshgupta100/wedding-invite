@@ -6,14 +6,16 @@ import GlassCard from "./GlassCard";
 interface PersonalMessageProps {
   name: string;
   withFamily: boolean;
+  hof?: boolean;
 }
 
 export default function PersonalMessage({
   name,
   withFamily,
+  hof = false,
 }: PersonalMessageProps) {
   const salutation = name
-    ? `Dear ${name}${withFamily ? " with Family" : ""},`
+    ? `${hof ? "Mr." : "Dear"} ${name}${withFamily ? " with Family" : ""},`
     : "Dear Guest,";
 
   const familyLine = withFamily

@@ -12,6 +12,7 @@ import ParallaxLayer from "./ParallaxLayer";
 interface InvitePageProps {
   name: string;
   withFamily: boolean;
+  hof: boolean;
 }
 
 function SectionDivider() {
@@ -28,7 +29,7 @@ function SectionDivider() {
   );
 }
 
-export default function InvitePage({ name, withFamily }: InvitePageProps) {
+export default function InvitePage({ name, withFamily, hof }: InvitePageProps) {
   return (
     <main className="relative min-h-screen">
       {/* Global ambient petals */}
@@ -77,7 +78,7 @@ export default function InvitePage({ name, withFamily }: InvitePageProps) {
 
         {/* 2 — Personal Message */}
         <SectionDivider />
-        <PersonalMessage name={name} withFamily={withFamily} />
+        <PersonalMessage name={name} withFamily={withFamily} hof={hof} />
 
         {/* 3 — Couple Animation */}
         <SectionDivider />
